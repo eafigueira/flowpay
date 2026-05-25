@@ -1,0 +1,45 @@
+spring:
+  application:
+    name: flowpay
+  data:
+    web:
+      pageable:
+        default-page-size: 20
+        max-page-size: 100
+        one-indexed-parameters: false
+  jackson:
+    serialization:
+      write-dates-as-timestamps: false
+  datasource:
+    driver-class-name: org.sqlite.JDBC
+  jpa:
+    hibernate:
+      ddl-auto: update
+    database-platform: org.hibernate.community.dialect.SQLiteDialect
+    open-in-view: false
+    properties:
+      hibernate:
+        jdbc:
+          time_zone: UTC
+
+server:
+  port: 8080
+
+# SQLite — arquivo "db" no diretório de execução (override via FLOWPAY_DB_PATH)
+flowpay:
+  db:
+    path: "${FLOWPAY_DB_PATH:db}"
+  max-concurrent-per-agent: ${FLOWPAY_MAX_CONCURRENT_PER_AGENT:3}
+
+springdoc:
+  api-docs:
+    path: /v3/api-docs
+  swagger-ui:
+    path: /swagger-ui.html
+    operations-sorter: method
+    tags-sorter: alpha
+    display-request-duration: true
+
+logging:
+  level:
+    com.flowpay.config: INFO

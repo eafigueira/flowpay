@@ -1,0 +1,9 @@
+flowpay:
+  db:
+    path: ":memory:"
+  max-concurrent-per-agent: 3
+
+spring:
+  jpa:
+    hibernate:
+      ddl-auto: create-drop
